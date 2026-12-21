@@ -52,13 +52,13 @@ nav a.on{color:var(--red)}
 .hero .eyebrow{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--soft);margin:0 0 20px}
 .hero .eyebrow::before{content:'';width:40px;height:1px;background:var(--red)}
 .name{font-size:clamp(58px,11vw,148px);letter-spacing:-.025em;line-height:.9}
-.name span{display:block;overflow:hidden;padding-bottom:.07em}
+.name span{display:block;overflow:hidden;padding-bottom:.14em}
 .name b{display:inline-block;font-weight:400;animation:in 1.3s var(--ease) both}
 .name span+span b{font-style:italic;color:var(--red);animation-delay:.1s}
 @keyframes in{from{transform:translateY(108%)}}
 .lede{max-width:46ch;font-size:18px;color:var(--soft);margin:26px 0 26px;animation:fade 1.2s .35s var(--ease) both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
-.now{display:inline-flex;align-items:center;gap:10px;border-radius:99px;background:var(--tint);padding:10px 18px 10px 14px;font-size:15px;animation:fade 1.2s .5s var(--ease) both}
+.now{display:inline-flex;align-items:center;gap:10px;border-radius:99px;background:var(--tint);padding:10px 18px 10px 14px;font-size:15px;text-decoration:none;animation:fade 1.2s .5s var(--ease) both}
 .pulse{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 2.4s var(--ease) infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
 .links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;animation:fade 1.2s .6s var(--ease) both}
@@ -79,7 +79,7 @@ nav a.on{color:var(--red)}
     <p class="eyebrow">Product · Consulting · AI</p>
     <h1 class="name"><span><b>Sphoorthi</b></span><span><b>Malladad</b></span></h1>
     <p class="lede">I work where business problems meet technology: shaping AI products, untangling enterprise systems, and turning messy requirements into things people actually use.</p>
-    <div class="now"><i class="pulse"></i>Now: AI governance for Marriott, with Accenture</div>
+    <a class="now" href="#thoughts"><i class="pulse"></i>How do you save a health drink after a video exposes how much sugar is in it?</a>
     <div class="links">
       <a href="https://linkedin.com/in/sphoorthi-s-malladad" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h3v11H4zM5.5 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-3z"/></svg></a>
       <a href="https://github.com/" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
@@ -88,7 +88,7 @@ nav a.on{color:var(--red)}
   </div>
   <figure class="portrait" style="margin:0">
     <div class="ph"><img id="heroimg" src="img/chicago.jpg" alt="Sphoorthi by the Chicago River"></div>
-    <figcaption class="cap"><span>Chicago</span><span>Kelley MSIS ’26</span></figcaption>
+    <figcaption class="cap"><span>Kelley MSIS ’26</span></figcaption>
   </figure>
 </section>
 
@@ -176,7 +176,6 @@ nav a.on{color:var(--red)}
 .shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.4s var(--ease)}
 .shot:hover img{transform:scale(1.08)}
 .shot.land{width:clamp(300px,36vw,460px)}.shot.land .ph{aspect-ratio:4/3}
-.shot figcaption{font-size:14px;color:var(--soft);margin-top:10px;display:flex;justify-content:space-between}
 .arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
 .arrows button:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -249,7 +248,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2>Let’s <i>talk.</i></h2>
     <p>Open to product, consulting and technology roles. Say hello:</p>
     <p class="mail">sphoorthismalladad@gmail.com</p>
-    <div class="cta"><button id="copy">Copy email</button><a href="https://linkedin.com/in/sphoorthi-s-malladad">LinkedIn →</a></div>
+    <div class="cta"><a href="S_Malladad_Resume.pdf" download>Resume</a><a href="https://linkedin.com/in/sphoorthi-s-malladad">LinkedIn →</a></div>
   </div>
   <div class="small"><img src="img/smile.jpg" alt="Sphoorthi smiling outdoors" loading="lazy"></div>
 </div></section>
@@ -288,10 +287,10 @@ const jobs=[
 
 /* Projects: replace each gh link with the real repository */
 const projects=[
-{c:'k',wide:1,k1:'Accenture × Marriott International',big:'4 levels',unit:'of brand policy, resolved for every AI output',t:'BrandVoice Studio',y:'2026 – now',sub:'Information Systems capstone, Indiana University',d:'A generative AI governance framework that keeps brand identity, IP and AI-written content consistent across a multi-brand hotel portfolio.',long:['Designing an MCP server that resolves brand governance rules across four levels: global, brand, region and property.','Building BrandVoice Studio with Claude, LangGraph, FastAPI and pgvector.','An LLM-as-judge “Brand Fidelity Gate” checks each draft and routes it to pass, review or block.'],tags:['Generative AI','AI governance','MCP','LangGraph','FastAPI'],gh:'https://github.com/'},
-{c:'r',k1:'MSIS capstone',big:'12',unit:'user interviews',t:'CareFlow',y:'2026',sub:'Healthcare workflow platform',d:'A workflow platform for nursing homes, taken from 12 user interviews through a RICE roadmap, OKRs and an IT portfolio analysis.',long:['Ran 12 user interviews to find where nursing home workflows break down.','Turned findings into a RICE-ranked roadmap and OKRs.','Backed it with a $16M IT portfolio analysis.'],tags:['Healthcare','Product management','User research','RICE'],gh:'https://github.com/'},
-{c:'b',k1:'EY Case Competition · 3rd place',big:'$5.5M+',unit:'projected NPV',t:'AI & enterprise transformation',y:'2025',sub:'SAP S/4HANA, BTP and IBP strategy',d:'A digital transformation strategy with an ROI/TCO model projecting 35% ROI and a three-year breakeven.',long:['Designed a target-state strategy across SAP S/4HANA, SAP BTP and SAP IBP.','Built the ROI/TCO model: $5.5M+ NPV, 35% ROI, three-year breakeven.'],tags:['Product strategy','Digital transformation','SAP','Business analysis'],gh:'https://github.com/'},
-{c:'b',k1:'Toyota Material Handling · Finalist',big:'Finalist',unit:'enterprise case competition',t:'Enterprise digital transformation',y:'2025',sub:'Architecture, supply chain and financial model',d:'An enterprise architecture and supply chain plan for Toyota Material Handling, backed by financial modelling.',long:['Mapped enterprise architecture and supply chain changes.','Built the financial model behind the recommendation.'],tags:['Enterprise architecture','SAP','Supply chain','Financial modelling'],gh:'https://github.com/'},
+{c:'k',wide:1,k1:'Accenture × Marriott International',big:'4 levels',unit:'of brand policy, resolved for every AI output',t:'ClaimCheck',y:'2026',sub:'Information Systems capstone, Indiana University',d:'A generative AI governance framework that keeps brand identity, IP and AI-written content consistent across a multi-brand hotel portfolio.',long:['Designed an MCP server that resolves brand governance rules across four levels: global, brand, region and property.','Built ClaimCheck with Claude, LangGraph, FastAPI and pgvector.','An LLM-as-judge “Brand Fidelity Gate” checked each draft and routed it to pass, review or block.'],tags:['Generative AI','AI governance','MCP','LangGraph','FastAPI'],gh:'https://github.com/smallada06/claimcheck'},
+{c:'r',k1:'MSIS capstone',big:'12',unit:'user interviews',t:'CareFlow',y:'2026',sub:'Healthcare workflow platform',d:'A workflow platform for nursing homes, taken from 12 user interviews through a RICE roadmap, OKRs and an IT portfolio analysis.',long:['Ran 12 user interviews to find where nursing home workflows break down.','Turned findings into a RICE-ranked roadmap and OKRs.','Backed it with a $16M IT portfolio analysis.'],tags:['Healthcare','Product management','User research','RICE'],gh:'https://github.com/smallada06/CareFlow-website-prototype'},
+{c:'b',k1:'EY Case Competition · Winner',big:'Winner',unit:'EY case competition',t:'AI & enterprise transformation',y:'2025',sub:'SAP S/4HANA, BTP and IBP strategy',d:'The winning digital transformation strategy across SAP S/4HANA, SAP BTP and SAP IBP.',long:['Designed the winning target-state strategy across SAP S/4HANA, SAP BTP and SAP IBP.','Built an ROI/TCO model to support the recommendation.'],tags:['Product strategy','Digital transformation','SAP','Business analysis'],gh:'https://github.com/'},
+{c:'b',k1:'Toyota Material Handling · Finalist',big:'Finalist',unit:'enterprise case competition',t:'Enterprise digital transformation',y:'2025',sub:'Architecture, supply chain and financial model',d:'An enterprise architecture and supply chain plan for Toyota Material Handling, backed by financial modelling.',long:['Mapped enterprise architecture and supply chain changes.','Built the financial model behind the recommendation.'],tags:['Enterprise architecture','SAP','Supply chain','Financial modelling'],gh:'https://github.com/smallada06/tmhna-analytics-poc'},
 {c:'r',k1:'Seoul Bike Sharing',big:'8,700+',unit:'hourly records analysed',t:'Bike rental demand forecasting',y:'2025',sub:'Data analytics',d:'Predicting hourly bike demand from weather and time data, so the city keeps enough bikes where they’re needed.',long:['Combined 8,700+ hourly records with weather and time data.','Feature engineering, EDA and regression to find the key demand drivers.','Presented recommendations to an executive audience.'],tags:['Data analytics','Forecasting','Python','Regression'],gh:'https://github.com/'}
 ];
 
@@ -331,7 +330,7 @@ $('#pgrid').innerHTML=projects.map((p,i)=>`<article class="card rise ${p.wide?'w
 <div class="ctext"><div class="top"><h3>${p.t}</h3><span class="tag">${p.y}</span></div><p class="sub">${p.sub}</p><p>${p.d}</p><div class="chips">${p.tags.slice(0,4).map(t=>`<span>${t}</span>`).join('')}</div>
 <div class="acts"><span>Case study →</span><a href="${p.gh}" class="ghl">${gh}GitHub</a></div></div></article>`).join('');
 
-$('#strip').innerHTML=photos.map(([f,c,l])=>`<figure class="shot ${l||''}"><div class="ph"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div><figcaption><span>${c}</span></figcaption></figure>`).join('');
+$('#strip').innerHTML=photos.map(([f,c,l])=>`<figure class="shot ${l||''}"><div class="ph"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div></figure>`).join('');
 
 $('#essays').innerHTML=essays.map(e=>`<a class="essay rise" href="#thoughts"><h3>${e.t}</h3><p>${e.p}</p><span class="go" aria-hidden="true">→</span></a>`).join('');
 
@@ -363,9 +362,6 @@ const step=d=>strip.scrollBy({left:d*strip.querySelector('.shot').offsetWidth*1.
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 strip.addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
 strip.tabIndex=0;
-
-/* copy email */
-$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('sphoorthismalladad@gmail.com');e.target.textContent='Copied ✓'}catch(x){e.target.textContent='Select the address above'}});
 
 /* smooth scroll effects: progress, active nav, gentle parallax on portrait */
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
