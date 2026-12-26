@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sphoorthi Malladad portfolio</title>
-<meta name="claude:search" content="A personal portfolio for a product and consulting professional, laid out like a magazine in white and red with black-and-white photos. Visitors browse experience, open project case studies with GitHub links, read essays on brand and product case studies, and pull books off two shelves. Large serif headlines and smooth, gentle motion.">
+<title>Sphoorthi Malladad</title>
+<meta name="description" content="Sphoorthi Malladad works across product, consulting and AI, turning complex business problems into useful technology.">
+<meta name="claude:search" content="A personal portfolio for a product and consulting professional, laid out like a magazine in white and red with black-and-white photos. Visitors browse experience, open project case studies, read essays on brand and product case studies, and pull books off two shelves. Large serif headlines and smooth, gentle motion.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,7 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141112);--tint:light-dark(#fdf0ee,#241819);--blush:light-dark(#f8dcd7,#3a2224);--ink:light-dark(#1b1617,#f4eeee);--soft:light-dark(#6e6264,#b3a6a7);--line:light-dark(#efe3e1,#33292a);--red:#d7322a;--deep:#9f1d18;--serif:'Playfair Display',Georgia,serif;--sans:Inter,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
 a{color:inherit}img{max-width:100%;display:block}
@@ -34,17 +35,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap}
+header .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
 .logo{font-family:var(--serif);font-size:20px;text-decoration:none;letter-spacing:.02em}
-nav{display:flex;gap:2px;flex-wrap:wrap}
+nav{display:flex;gap:2px}
 nav a{position:relative;text-decoration:none;font-size:15px;padding:10px 11px}
 nav a::after{content:'';position:absolute;left:11px;right:11px;bottom:6px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
 nav a.on{color:var(--red)}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-toggle span{width:17px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
+.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+@media(max-width:760px){.menu-toggle{display:flex}nav{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 30px -25px rgba(0,0,0,.4)}nav.open{display:flex}nav a{padding:12px 4px}nav a::after{left:4px;right:auto;width:42px;bottom:7px}html{scroll-padding-top:76px}}
 </style>
 <div id="bar"></div>
 <header><div class="wrap">
   <a class="logo" href="#top">Sphoorthi Malladad</a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   <nav id="nav"><a href="#top">home</a><a href="#work">work</a><a href="#projects">projects</a><a href="#thoughts">thoughts</a><a href="#books">books</a><a href="#contact">contact</a></nav>
 </div></header>
 
@@ -60,7 +67,7 @@ nav a.on{color:var(--red)}
 .lede{max-width:46ch;font-size:18px;color:var(--soft);margin:26px 0 26px;animation:fade 1.2s .35s var(--ease) both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 .now{display:inline-flex;align-items:center;gap:10px;border-radius:99px;background:var(--tint);padding:10px 18px 10px 14px;font-size:15px;text-decoration:none;animation:fade 1.2s .5s var(--ease) both}
-.pulse{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 2.4s var(--ease) infinite}
+.pulse{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 2.4s var(--ease) infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}80%,100%{box-shadow:0 0 0 12px transparent}}
 .links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;animation:fade 1.2s .6s var(--ease) both}
 .links a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease)}
@@ -71,7 +78,8 @@ nav a.on{color:var(--red)}
 .portrait:hover::before{transform:translate(-8px,-8px)}
 .portrait .ph{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5;background:var(--blush)}
 .portrait img{width:100%;height:115%;object-fit:cover;object-position:50% 75%;will-change:transform}
-.cap{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:10px;font-size:13px;color:var(--soft);margin-top:12px}
+.cap{position:relative;z-index:1;display:flex;justify-content:flex-end;gap:10px;font-size:13px;color:var(--ink);margin-top:12px}
+.cap span{background:var(--bg);padding:4px 10px;border-radius:99px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.portrait{max-width:400px;width:calc(100% - 22px)}}
 </style>
 <main id="top">
@@ -82,8 +90,8 @@ nav a.on{color:var(--red)}
     <p class="lede">I work where business problems meet technology: shaping AI products, untangling enterprise systems, and turning messy requirements into things people actually use.</p>
     <a class="now" href="#thoughts"><i class="pulse"></i>How do you save a health drink after a video exposes how much sugar is in it?</a>
     <div class="links">
-      <a href="https://linkedin.com/in/sphoorthi-s-malladad" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h3v11H4zM5.5 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-3z"/></svg></a>
-      <a href="https://github.com/" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+      <a href="https://linkedin.com/in/sphoorthi-s-malladad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h3v11H4zM5.5 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-3v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-3z"/></svg></a>
+      <a href="https://github.com/smallada06" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
       <a href="#contact" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
     </div>
   </div>
@@ -104,25 +112,24 @@ nav a.on{color:var(--red)}
 </style>
 <section class="facts"><div class="wrap">
   <div class="fact"><b>3.8</b><span>GPA, Kelley MSIS</span></div>
-  <div class="fact"><b>20%</b><span>delivery efficiency gained at Oracle</span></div>
-  <div class="fact"><b>15%</b><span>fewer post-release defects</span></div>
+  <div class="fact"><b>20%</b><span>higher delivery efficiency for Oracle banking clients</span></div>
+  <div class="fact"><b>15%</b><span>fewer post-release defects through stronger integration testing</span></div>
   <div class="fact"><b>3</b><span>continents of clients and teams</span></div>
 </div></section>
 
 <style>
 .jobs{border-top:1px solid var(--ink)}
 .job{border-bottom:1px solid var(--line)}
-.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:clamp(14px,3vw,40px);align-items:center;padding:26px 0;transition:padding .6s var(--ease)}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:clamp(14px,3vw,40px);align-items:center;padding:26px 0}
 .job summary::-webkit-details-marker{display:none}
-.job summary:hover{padding-left:12px}
 .job .when{font-size:14px;color:var(--soft)}
 .job h3{font-size:clamp(26px,3.2vw,40px);transition:color .5s var(--ease)}
-.job summary:hover h3{color:var(--red)}
+.job:not(.is-open) summary:hover h3,.job:not(.is-open) summary:hover .r{color:var(--red)}
 .job .r{font-size:15px;color:var(--soft);margin:6px 0 0}
-.plus{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:22px;transition:transform .6s var(--ease),background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
-.job[open] .plus{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
-.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
-.job[open] .body{grid-template-rows:1fr}
+.plus{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .6s var(--ease),background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.job.is-open .plus{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.job.is-open .body{grid-template-rows:1fr}
 .body>div{overflow:hidden}
 .body ul{margin:0 0 28px calc(min(170px,30%) + clamp(14px,3vw,40px));padding-left:18px;max-width:72ch}
 .body li{margin:8px 0}
@@ -130,15 +137,15 @@ nav a.on{color:var(--red)}
 @media(max-width:640px){.job summary{grid-template-columns:minmax(0,1fr) auto}.job .when{grid-column:1/-1;margin-bottom:-14px}.body ul{margin-left:0}}
 </style>
 <section id="work" class="wrap band">
-  <div class="head rise"><h2>Experience<span class="dotr">.</span></h2><p class="tag">Open a role for the details</p></div>
+  <div class="head rise"><h2>Experience<span class="dotr">.</span></h2></div>
   <div class="jobs" id="jobs"></div>
 </section>
 
 <style>
 #projects{background:var(--tint)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
-.card{display:flex;flex-direction:column;background:var(--bg);border:0;padding:0;text-align:left;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(120,20,15,.35)}
+.card{display:flex;flex-direction:column;background:var(--bg);border:0;padding:0;text-align:left;cursor:pointer;transition:box-shadow .8s var(--ease)}
+.card:hover{box-shadow:0 30px 60px -36px rgba(120,20,15,.35)}
 .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:16/10;padding:clamp(18px,2.4vw,30px);overflow:hidden}
 .wide .cover{aspect-ratio:auto;min-height:340px}
@@ -146,7 +153,7 @@ nav a.on{color:var(--red)}
 .cover .k1{font-size:14px;opacity:.85}
 .cover .big{font-family:var(--serif);font-style:italic;font-size:clamp(60px,8vw,112px);line-height:.9;transition:transform 1s var(--ease)}
 .card:hover .cover .big{transform:translateX(10px)}
-.cover .unit{font-size:15px;opacity:.85;margin-top:8px}
+.cover .unit{font-size:15px;opacity:.85;margin-top:14px}
 .cover .ring{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:1px solid currentColor;border-radius:50%;opacity:.25;transition:transform 1.2s var(--ease)}
 .card:hover .ring{transform:scale(1.15)}
 .ctext{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:10px;flex:1}
@@ -157,7 +164,7 @@ nav a.on{color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;background:var(--tint);border-radius:99px;padding:4px 10px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.acts a,.acts span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:15px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.acts a,.acts span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);text-decoration:none;font-size:15px;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
 .acts a:hover,.acts span:hover{background:var(--red);border-color:var(--red);color:#fff}
 .acts svg{width:16px;height:16px}
 @media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}.card.wide{grid-template-columns:minmax(0,1fr)}.wide .cover{min-height:260px}}
@@ -169,7 +176,7 @@ nav a.on{color:var(--red)}
 
 <style>
 .life{overflow:hidden}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(4vw,16px) 18px;scrollbar-width:none}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,20px);padding:4px max(4vw,20px) 18px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .shot{flex:none;width:clamp(230px,26vw,330px);scroll-snap-align:start;margin:0}
 .shot:nth-child(even){margin-top:48px}
@@ -190,13 +197,10 @@ nav a.on{color:var(--red)}
 #thoughts{background:var(--red);color:#fff}
 #thoughts .tag{color:rgba(255,255,255,.8)}
 .essays{border-top:1px solid rgba(255,255,255,.5)}
-.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) auto;gap:clamp(16px,3vw,40px);align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.35);text-decoration:none;transition:padding .7s var(--ease)}
-.essay:hover{padding-left:16px}
+.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:clamp(16px,3vw,40px);align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.35)}
 .essay h3{font-size:clamp(26px,3.4vw,44px)}
 .essay p{margin:0;color:rgba(255,255,255,.85)}
-.essay .go{width:52px;height:52px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;font-size:20px;transition:background .5s var(--ease),color .5s var(--ease),transform .7s var(--ease)}
-.essay:hover .go{background:#fff;color:var(--red);transform:rotate(-45deg)}
-@media(max-width:760px){.essay{grid-template-columns:minmax(0,1fr) auto}.essay p{grid-column:1;grid-row:2}}
+@media(max-width:760px){.essay{grid-template-columns:minmax(0,1fr)}.essay p{grid-column:1;grid-row:2}}
 </style>
 <section id="thoughts" class="band"><div class="wrap">
   <div class="head rise"><h2>Thoughts<span style="opacity:.6">.</span></h2><p class="tag">Product and brand case studies, worked through</p></div>
@@ -208,10 +212,10 @@ nav a.on{color:var(--red)}
 .tabs button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:none;font-size:15px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .shelf{display:flex;align-items:end;gap:5px;min-height:310px;padding:30px 14px 0;border-bottom:12px solid var(--ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.spine{flex:none;width:52px;border:0;border-radius:2px 2px 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-size:15px;line-height:1.15;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .7s var(--ease);box-shadow:inset -5px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.18);animation:pop .9s var(--ease) both}
+.spine{flex:none;width:52px;height:270px!important;border:0;border-radius:2px 2px 0 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.15;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:inset -5px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.18);animation:pop .9s var(--ease) both}
 .spine small{font-family:var(--sans);font-size:12px;opacity:.75}
-.spine:hover{transform:rotate(180deg) translateY(10px)}
-.spine.on{transform:rotate(180deg) translateY(24px)}
+.spine:hover,.spine.on{transform:rotate(180deg) translateY(18px);box-shadow:inset -5px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.18),0 0 24px color-mix(in srgb,var(--red) 40%,transparent)}
+@media(hover:none){.spine:hover:not(.on){transform:rotate(180deg)}}
 @keyframes pop{from{opacity:0;transform:rotate(180deg) translateY(-30px)}}
 .note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:28px;padding:clamp(20px,3vw,32px);background:var(--tint);min-height:150px}
 .note h3{font-size:clamp(28px,3.4vw,42px)}
@@ -234,6 +238,10 @@ nav a.on{color:var(--red)}
 #contact h2 i{color:var(--red)}
 #contact p{font-size:18px;max-width:48ch;opacity:.85}
 .mail{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);overflow-wrap:anywhere}
+.email-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy-email{width:40px;height:40px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;background:none;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.copy-email:hover{background:var(--red);border-color:var(--red);color:#fff}
+.copy-email svg{width:17px;height:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .cta a,.cta button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;font-size:16px;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
 .cta a:hover,.cta button:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -248,8 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <h2>Let’s <i>talk.</i></h2>
     <p>Open to product, consulting and technology roles. Say hello:</p>
-    <p class="mail">sphoorthismalladad@gmail.com</p>
-    <div class="cta"><a href="S_Malladad_Resume.pdf" download>Resume</a><a href="https://linkedin.com/in/sphoorthi-s-malladad">LinkedIn →</a></div>
+    <div class="email-row"><p class="mail" id="email-address">sphoorthismalladad@gmail.com</p><button class="copy-email" id="copy-email" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><span id="copy-status" class="tag" aria-live="polite"></span></div>
+    <div class="cta"><a href="S_Malladad_Resume.pdf" download>Resume</a><a href="https://linkedin.com/in/sphoorthi-s-malladad" target="_blank" rel="noopener noreferrer">LinkedIn →</a></div>
   </div>
   <div class="small"><img src="img/smile.jpg" alt="Sphoorthi smiling outdoors" loading="lazy"></div>
 </div></section>
@@ -259,6 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <style>
 dialog{border:0;padding:0;width:min(980px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.5);opacity:0;transform:translateY(24px) scale(.98);transition:opacity .5s var(--ease),transform .6s var(--ease),overlay .6s allow-discrete,display .6s allow-discrete}
 dialog[open]{opacity:1;transform:none}
+dialog[open].closing{opacity:0;transform:translateY(24px) scale(.98)}
 @starting-style{dialog[open]{opacity:0;transform:translateY(24px) scale(.98)}}
 dialog::backdrop{background:rgba(20,14,15,0);transition:background .5s var(--ease),overlay .6s allow-discrete,display .6s allow-discrete}
 dialog[open]::backdrop{background:rgba(20,14,15,.55)}
@@ -268,7 +277,7 @@ dialog[open]::backdrop{background:rgba(20,14,15,.55)}
 .spread .txt{padding:clamp(20px,4vw,44px);overflow:auto}
 .spread h3{font-size:clamp(30px,4vw,46px);margin:6px 0 12px}
 .spread ul{padding-left:18px}.spread li{margin:8px 0}.spread li::marker{color:var(--red)}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font-size:22px;z-index:2;transition:background .5s var(--ease),color .5s var(--ease)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);font-size:22px;line-height:1;display:grid;place-items:center;z-index:2;transition:background .5s var(--ease),color .5s var(--ease)}
 .x:hover{background:var(--red);color:#fff}
 @media(max-width:720px){.spread{grid-template-columns:minmax(0,1fr);overflow:auto}.spread .cover{min-height:200px}.spread .txt{overflow:visible}}
 </style>
@@ -281,18 +290,18 @@ const gh='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 /* Experience: from resume */
 const jobs=[
-{c:'Project 990',r:'Information Systems Analyst',w:'Oct 2026 – now',p:'Bloomington, IN',b:['Collect, organise and analyse IRS Form 990 data to support research on nonprofit organisations','Maintain research documentation and standard data practices to keep data accurate, consistent and reproducible','Work with faculty researchers on project deliverables and a reliable base for later analysis']},
-{c:'AgFirst Farm Credit Bank',r:'IT Project Management Office Intern',w:'May – Aug 2026',p:'Columbia, SC',b:['Turned business requirements into implementation work for moving AgVue workflows from Bizagi BPM to ServiceNow','Coordinated business stakeholders, vendors and engineering on integration needs, dependencies and delivery risks during an AWS cloud migration','Built Power BI dashboards tracking program KPIs and trends for leadership portfolio planning','Supported identity governance through role-based access management, strengthening compliance and controls','Supported program governance, milestone planning and standard delivery practices across Agile and Waterfall projects']},
-{c:'Oracle',r:'Associate Consultant',w:'Aug 2023 – Apr 2025',p:'Bangalore, India',b:['Worked with banking clients across the Middle East and Africa to gather requirements and turn operational needs into system and workflow improvements','Configured Oracle solutions with SQL and JavaScript, automating manual workflows and improving delivery efficiency by 20%','Partnered with product, engineering and QA on integration requirements and testing, cutting post-deployment defects by 15%','Coordinated implementation milestones, cross-team dependencies and production issue resolution','Standardised release and deployment procedures for smoother client go-lives']}
+{c:'Project 990',r:'Information Systems Analyst',w:'Oct 2026 – now',start:'2026-10',p:'Bloomington, IN',b:['Collect, organise and analyse IRS Form 990 data to support research on nonprofit organisations.','Maintain research documentation and standard data practices to keep data accurate, consistent and reproducible.','Work with faculty researchers on project deliverables and a reliable base for later analysis.']},
+{c:'AgFirst Farm Credit Bank',r:'IT Project Management Office Intern',w:'May – Aug 2026',start:'2026-05',end:'2026-08',p:'Columbia, SC',b:['Turned business requirements into implementation work for moving AgVue workflows from Bizagi BPM to ServiceNow.','Coordinated business stakeholders, vendors and engineering on integration needs, dependencies and delivery risks during an AWS cloud migration.','Built Power BI dashboards tracking program KPIs and trends for leadership portfolio planning.','Supported identity governance through role-based access management, strengthening compliance and controls.','Supported program governance, milestone planning and standard delivery practices across Agile and Waterfall projects.']},
+{c:'Oracle',r:'Associate Consultant',w:'Aug 2023 – Apr 2025',start:'2023-08',end:'2025-04',p:'Bangalore, India',b:['Worked with banking clients across the Middle East and Africa to gather requirements and turn operational needs into system and workflow improvements.','Configured Oracle solutions with SQL and JavaScript, automating manual workflows and improving delivery efficiency by 20%.','Partnered with product, engineering and QA on integration requirements and testing, cutting post-deployment defects by 15%.','Coordinated implementation milestones, cross-team dependencies and production issue resolution.','Standardised release and deployment procedures for smoother client go-lives.']}
 ];
 
-/* Projects: replace each gh link with the real repository */
 const projects=[
-{c:'k',wide:1,k1:'Accenture × Marriott International',big:'4 levels',unit:'of brand policy, resolved for every AI output',t:'ClaimCheck',y:'2026',sub:'Information Systems capstone, Indiana University',d:'A generative AI governance framework that keeps brand identity, IP and AI-written content consistent across a multi-brand hotel portfolio.',long:['Designed an MCP server that resolves brand governance rules across four levels: global, brand, region and property.','Built ClaimCheck with Claude, LangGraph, FastAPI and pgvector.','An LLM-as-judge “Brand Fidelity Gate” checked each draft and routed it to pass, review or block.'],tags:['Generative AI','AI governance','MCP','LangGraph','FastAPI'],gh:'https://github.com/smallada06/claimcheck'},
-{c:'r',k1:'MSIS capstone',big:'12',unit:'user interviews',t:'CareFlow',y:'2026',sub:'Healthcare workflow platform',d:'A workflow platform for nursing homes, taken from 12 user interviews through a RICE roadmap, OKRs and an IT portfolio analysis.',long:['Ran 12 user interviews to find where nursing home workflows break down.','Turned findings into a RICE-ranked roadmap and OKRs.','Backed it with a $16M IT portfolio analysis.'],tags:['Healthcare','Product management','User research','RICE'],gh:'https://github.com/smallada06/CareFlow-website-prototype'},
-{c:'b',k1:'EY Case Competition · Winner',big:'Winner',unit:'EY case competition',t:'AI & enterprise transformation',y:'2025',sub:'SAP S/4HANA, BTP and IBP strategy',d:'The winning digital transformation strategy across SAP S/4HANA, SAP BTP and SAP IBP.',long:['Designed the winning target-state strategy across SAP S/4HANA, SAP BTP and SAP IBP.','Built an ROI/TCO model to support the recommendation.'],tags:['Product strategy','Digital transformation','SAP','Business analysis'],gh:'https://github.com/'},
-{c:'b',k1:'Toyota Material Handling · Finalist',big:'Finalist',unit:'enterprise case competition',t:'Enterprise digital transformation',y:'2025',sub:'Architecture, supply chain and financial model',d:'An enterprise architecture and supply chain plan for Toyota Material Handling, backed by financial modelling.',long:['Mapped enterprise architecture and supply chain changes.','Built the financial model behind the recommendation.'],tags:['Enterprise architecture','SAP','Supply chain','Financial modelling'],gh:'https://github.com/smallada06/tmhna-analytics-poc'},
-{c:'r',k1:'Seoul Bike Sharing',big:'8,700+',unit:'hourly records analysed',t:'Bike rental demand forecasting',y:'2025',sub:'Data analytics',d:'Predicting hourly bike demand from weather and time data, so the city keeps enough bikes where they’re needed.',long:['Combined 8,700+ hourly records with weather and time data.','Feature engineering, EDA and regression to find the key demand drivers.','Presented recommendations to an executive audience.'],tags:['Data analytics','Forecasting','Python','Regression'],gh:'https://github.com/'}
+{c:'k',wide:1,k1:'Accenture × Marriott International',big:'4 levels',unit:'of brand policy, resolved for every AI output',t:'ClaimCheck',y:'2026',sub:'Information Systems capstone, Indiana University',d:'A human-in-the-loop checker for hotel marketing: validate each rate, fee and perk against the right property, audience and date before an email goes out.',long:['Checks each claim against approved records for a specific property, audience and date range; plain rules make the decisions.','Optional AI can draft copy and flag claims, but cannot approve, pass or send an email.','A person approves the exact final text; any edit clears approval and triggers another check.','In a blind test on synthetic emails, the rules caught 43 of 51 planted mistakes; the optional AI layer caught 46. The prototype uses sample data and is not connected to Marriott.'],tags:['Generative AI','Content governance','MCP','LangGraph','FastAPI'],caseStudy:'ClaimCheck_CaseStudy.pdf',gh:'https://github.com/smallada06/claimcheck'},
+{c:'r',k1:'MSIS capstone',big:'One',unit:'connected workflow for nursing home teams',t:'CareFlow',y:'2026',sub:'AI-assisted nursing home platform',d:'A unified platform for scheduling, medication tracking, care logs and analytics—designed to ease administrative work while keeping care decisions with people.',long:['Connected everyday nursing-home workflows that are often split across paper and siloed systems.','Pilot targets—not measured results—include 30% less time on scheduling and reporting, 40% fewer uncovered shifts, and 95%+ of doses administered on time.','Built around human oversight, with safeguards and a pilot plan still needed before use with real resident data.'],tags:['Healthcare','Product management','AI-assisted workflows','User research'],caseStudy:'CareFlow_Case_Study.pdf'},
+{c:'b',k1:'EY-sponsored IU MSIS Case Competition',big:'Winner',unit:'15.08% projected year-five ROTCE midpoint',t:'AI & enterprise transformation',y:'2025',sub:'AI investment strategy for financial services',d:'A winning strategy for a fictional 150-year-old financial institution: a $35B, 70/20/10 AI investment mix projected to lift year-five ROTCE to 15.08% at the midpoint.',long:['Recommended a $35B investment mix: 70% core AI, 20% adjacent finance and 10% ventures.','Modeled year-five ROTCE at 15.08% in the midpoint, with a projected range of 14.6–15.6%; these are scenario projections, not realized results.','Built the case around protecting current returns, testing emerging technology and treating culture and controls as part of delivery.'],tags:['AI strategy','Financial services','Investment strategy','Financial modeling'],caseStudy:'EY_Case_Study.pdf'},
+{c:'b',k1:'Toyota Material Handling · Finalist',big:'3 brands',unit:'one roadmap to a unified digital enterprise',t:'Enterprise digital transformation',y:'2025',sub:'TMHNA gap analysis and strategic roadmap',d:'A phased, roughly 36-month roadmap to unify identity, integration, finance data and collaboration across TMH, Raymond and THD.',long:['Proposed Microsoft Entra ID for shared identity, SAP BTP as an integration layer, and an Azure-first hybrid transition.','Mapped a path to one trusted Snowflake finance data model and Microsoft 365 collaboration for office and frontline teams.','Paired the technology roadmap with cross-brand governance, champions and frontline training.'],tags:['Enterprise architecture','SAP BTP','Data strategy','Change management'],caseStudy:'TMHNA_Case_Study.pdf',demo:'https://dashboard-beige-alpha-28.vercel.app/',gh:'https://github.com/smallada06/tmhna-analytics-poc'},
+{c:'r',k1:'Seoul Bike Sharing · Ddareungi',big:'8,760',unit:'hourly records analysed',t:'Seoul bike-share demand analysis',y:'2025',sub:'Business analytics · EDA and regression',d:'Mapped daily and seasonal patterns across one year of Seoul bike-share data, then translated them into fleet-planning recommendations. The exploratory model is not a production-ready forecast.',long:['Found a sharp daily peak: median rentals rise to about 1,550 at 6 PM, versus about 120 at 4 AM.','Observed roughly 4.5× higher median hourly demand in summer than winter.','Recommended rebalancing before peak hours and seasonal fleet planning; station-level data is still needed to target locations.'],tags:['Business analytics','Demand analysis','Python','Regression'],caseStudy:'Seoul_Bike_Demand_Case_Study.pdf'},
+{c:'r',k1:'Agentic AI · deployed prototype',big:'Apply',unit:'smarter with five job-fit and visa signals',t:'Visa-Aware JobAgent',y:'2026',sub:'AI job scoring and search workflow',d:'An agent that compares job postings with a resume, scores overall fit, skills, visa, seniority and company, saves results and sends alerts—while the student verifies sponsorship and decides whether to apply.',long:['Score a single job URL or batch-search by role and location; each result includes five scores and one of four verdicts.','Compare postings with a resume, save scores and status, and send a push alert when a result is ready.','Keep the decision human-led: the student checks the full posting and sponsorship details before applying.','This is a prototype; visa detection and follow-up reminders need fixes before real reliance.'],tags:['Agentic AI','Job search','Visa-aware','Gemini','Supabase','ntfy'],caseStudy:'JobAgent_Case_Study.pdf',demo:'https://project-wbftc.vercel.app/',gh:'https://github.com/smallada06/JobAgent-Visa-Aware-AI-Job-Scoring'}
 ];
 
 const photos=[['desert','Desert at dusk'],['autumn','Autumn walks'],['rooftop','Up on the roof'],['tree','Holiday lights'],['sunny','Sunny days'],['smile','Good weather, good mood','land']];
@@ -324,22 +333,24 @@ const shades=['#d7322a','#1b1617','#f3d2cc','#9f1d18','#ffffff','#e86a5f','#3a2c
 const dark=c=>['#d7322a','#1b1617','#9f1d18','#e86a5f','#3a2c2d'].includes(c);
 
 /* render */
-$('#jobs').innerHTML=jobs.map((j,i)=>`<details class="job" ${i==0?'open':''}><summary><span class="when">${j.w}<br>${j.p}</span><div><h3>${j.c}</h3><p class="r">${j.r}</p></div><span class="plus" aria-hidden="true">+</span></summary><div class="body"><div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>`).join('');
+const duration=(start,end)=>{const [sy,sm]=start.split('-').map(Number);const today=new Date(),current=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;const [ey,em]=(end||current).split('-').map(Number);const months=ey*12+em-(sy*12+sm)+1;const years=Math.floor(months/12),remaining=months%12;return [years&&`${years} yr${years===1?'':'s'}`,remaining&&`${remaining} mo${remaining===1?'':'s'}`].filter(Boolean).join(' ')};
+$('#jobs').innerHTML=jobs.map((j,i)=>`<details class="job ${i==0?'is-open':''}" ${i==0?'open':''}><summary><span class="when">${j.w} · ${duration(j.start,j.end)}<br>${j.p}</span><div><h3>${j.c}</h3><p class="r">${j.r}</p></div><span class="plus" aria-hidden="true">+</span></summary><div class="body"><div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>`).join('');
+$('#jobs').addEventListener('click',e=>{const summary=e.target.closest('.job summary');if(!summary)return;e.preventDefault();const job=summary.parentElement;if(job.classList.contains('is-open')){job.classList.remove('is-open');const finishClose=()=>{if(!job.classList.contains('is-open'))job.removeAttribute('open')};job.querySelector('.body').addEventListener('transitionend',event=>{if(event.propertyName==='grid-template-rows')finishClose()},{once:true});setTimeout(finishClose,matchMedia('(prefers-reduced-motion:reduce)').matches?0:600)}else{job.setAttribute('open','');requestAnimationFrame(()=>job.classList.add('is-open'))}});
 
 const cover=p=>`<div class="cover ${p.c}"><i class="ring"></i><span class="k1">${p.k1}</span><div><div class="big">${p.big}</div><div class="unit">${p.unit}</div></div></div>`;
 $('#pgrid').innerHTML=projects.map((p,i)=>`<article class="card rise ${p.wide?'wide':''}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${p.t} case study">${cover(p)}
 <div class="ctext"><div class="top"><h3>${p.t}</h3><span class="tag">${p.y}</span></div><p class="sub">${p.sub}</p><p>${p.d}</p><div class="chips">${p.tags.slice(0,4).map(t=>`<span>${t}</span>`).join('')}</div>
-<div class="acts"><span>Case study →</span><a href="${p.gh}" class="ghl">${gh}GitHub</a></div></div></article>`).join('');
+<div class="acts"><a href="${p.caseStudy}" class="case-link" target="_blank" rel="noopener noreferrer">Case study ↗</a>${p.demo?`<a href="${p.demo}" class="demo-link" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:''}${p.gh?`<a href="${p.gh}" class="ghl" target="_blank" rel="noopener noreferrer">${gh}GitHub</a>`:''}</div></div></article>`).join('');
 
 $('#strip').innerHTML=photos.map(([f,c,l])=>`<figure class="shot ${l||''}"><div class="ph"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div></figure>`).join('');
 
-$('#essays').innerHTML=essays.map(e=>`<a class="essay rise" href="#thoughts"><h3>${e.t}</h3><p>${e.p}</p><span class="go" aria-hidden="true">→</span></a>`).join('');
+$('#essays').innerHTML=essays.map(e=>`<article class="essay rise"><h3>${e.t}</h3><p>${e.p}</p></article>`).join('');
 
 /* shelf */
 let shelf='academic';
 const drawShelf=()=>{const L=books[shelf];
- $('#shelf').innerHTML=L.map((b,i)=>{const c=shades[i%shades.length];const h=[262,236,280,248,226,270,244,258][i%8];
- return `<button class="spine" data-i="${i}" style="background:${c};color:${dark(c)?'#fff':'#1b1617'};height:${h}px;animation-delay:${i*60}ms;${c=='#ffffff'?'outline:1px solid #ead9d6;outline-offset:-1px;':''}">${b[0]}<small>${b[1].split(/[ &,]/)[0]}</small></button>`}).join('');
+ $('#shelf').innerHTML=L.map((b,i)=>{const c=shades[i%shades.length];
+ return `<button class="spine" data-i="${i}" style="background:${c};color:${dark(c)?'#fff':'#1b1617'};animation-delay:${i*60}ms;${c=='#ffffff'?'outline:1px solid #ead9d6;outline-offset:-1px;':''}">${b[0]}<small>${b[1].split(/[ &,]/)[0]}</small></button>`}).join('');
  showBook(0)};
 const showBook=i=>{const b=books[shelf][i];document.querySelectorAll('.spine').forEach((s,j)=>s.classList.toggle('on',j==i));
  $('#note').innerHTML=`<div><h3>${b[0]}</h3><p class="by">${b[1]}, ${b[2]}</p><p>${b[3]}</p></div><div class="n">${String(i+1)}/${books[shelf].length}</div>`};
@@ -349,13 +360,24 @@ drawShelf();
 
 /* case study dialog */
 const dlg=$('#dlg');
+let priorOverflow='',priorBodyOverflow='';
 const openCase=i=>{const p=projects[i];
- $('#spread').innerHTML=`${cover(p)}<div class="txt"><p class="tag">${p.sub} · ${p.y}</p><h3>${p.t}</h3><p>${p.d}</p><ul>${p.long.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts" style="margin-top:20px"><a href="${p.gh}">${gh}View on GitHub</a></div></div>`;
- dlg.showModal()};
-$('#pgrid').addEventListener('click',e=>{if(e.target.closest('.ghl'))return;const c=e.target.closest('.card');if(c)openCase(+c.dataset.i)});
+ $('#spread').innerHTML=`${cover(p)}<div class="txt"><p class="tag">${p.sub} · ${p.y}</p><h3>${p.t}</h3><p>${p.d}</p><ul>${p.long.map(x=>`<li>${x}</li>`).join('')}</ul><div class="chips">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts" style="margin-top:20px"><a href="${p.caseStudy}" target="_blank" rel="noopener noreferrer">Read case study ↗</a>${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:''}${p.gh?`<a href="${p.gh}" target="_blank" rel="noopener noreferrer">${gh}View on GitHub</a>`:''}</div></div>`;
+ priorOverflow=document.documentElement.style.overflow;priorBodyOverflow=document.body.style.overflow;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';dlg.showModal()};
+$('#pgrid').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)openCase(+c.dataset.i)});
 $('#pgrid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();openCase(+c.dataset.i)}});
-$('#close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const closeCase=()=>{if(!dlg.open||dlg.classList.contains('closing'))return;dlg.classList.add('closing');setTimeout(()=>{dlg.close();dlg.classList.remove('closing');document.documentElement.style.overflow=priorOverflow;document.body.style.overflow=priorBodyOverflow},matchMedia('(prefers-reduced-motion:reduce)').matches?0:620)};
+$('#close').addEventListener('click',closeCase);
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeCase()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeCase()});
+
+/* mobile navigation */
+const menu=$('#menu-toggle'),nav=$('#nav');
+menu.addEventListener('click',()=>{const expanded=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!expanded));menu.setAttribute('aria-label',expanded?'Open navigation menu':'Close navigation menu');nav.classList.toggle('open',!expanded)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');nav.classList.remove('open')}});
+
+/* copy email */
+$('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#email-address').textContent.trim());$('#copy-status').textContent='Copied'}catch(error){$('#copy-status').textContent='Copy unavailable';console.error('Could not copy email address',error)}});
 
 /* photo strip arrows */
 const strip=$('#strip');
