@@ -196,9 +196,13 @@ nav a.on{color:var(--red)}
 <style>
 #thoughts{background:var(--red);color:#fff}
 #thoughts .tag{color:rgba(255,255,255,.8)}
+#thoughts .head h2{color:var(--ink)}
 .essays{border-top:1px solid rgba(255,255,255,.5)}
 .essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:clamp(16px,3vw,40px);align-items:center;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.35)}
 .essay h3{font-size:clamp(26px,3.4vw,44px)}
+.essay h3 a{color:inherit;text-decoration:none}
+.essay h3 a:hover,.essay h3 a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.essay-link-mark{display:inline-block;margin-left:.16em;font-family:var(--sans);font-size:.52em;vertical-align:.28em;opacity:.72}
 .essay p{margin:0;color:rgba(255,255,255,.85)}
 @media(max-width:760px){.essay{grid-template-columns:minmax(0,1fr)}.essay p{grid-column:1;grid-row:2}}
 </style>
@@ -307,7 +311,7 @@ const projects=[
 const photos=[['desert','Desert at dusk'],['autumn','Autumn walks'],['rooftop','Up on the roof'],['tree','Holiday lights'],['sunny','Sunny days'],['smile','Good weather, good mood','land']];
 
 const essays=[
-{t:'How do you save a health drink after a video exposes how much sugar is in it?',p:'A brand built on trust, one viral video, and the choices left on the table.'},
+{t:'How do you save a health drink after a video exposes how much sugar is in it?',p:'A brand built on trust, one viral video, and the choices left on the table.',url:'https://sphoorthimalladad.substack.com/p/the-spoon-that-broke-a-75-year-promise?r=9qf0z7&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true'},
 {t:'Pepsi won the blind taste test, and still lost the cola war.',p:'Why winning on product isn’t the same as winning the market.'},
 {t:'You just found bugs inside the nation’s largest chocolate bar. Can you still save it?',p:'A crisis playbook for a brand people grew up with.'}
 ];
@@ -344,7 +348,7 @@ $('#pgrid').innerHTML=projects.map((p,i)=>`<article class="card rise ${p.wide?'w
 
 $('#strip').innerHTML=photos.map(([f,c,l])=>`<figure class="shot ${l||''}"><div class="ph"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></div></figure>`).join('');
 
-$('#essays').innerHTML=essays.map(e=>`<article class="essay rise"><h3>${e.t}</h3><p>${e.p}</p></article>`).join('');
+$('#essays').innerHTML=essays.map(e=>`<article class="essay rise"><h3>${e.url?`<a href="${e.url}" target="_blank" rel="noopener noreferrer">${e.t}<span class="essay-link-mark" aria-hidden="true">↗</span></a>`:e.t}</h3><p>${e.p}</p></article>`).join('');
 
 /* shelf */
 let shelf='academic';
